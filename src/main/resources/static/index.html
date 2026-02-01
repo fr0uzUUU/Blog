@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog Demo</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+    <div class="topbar">
+        <h1>Blog </h1>
+        <div class="actions">
+            <span class="pill">JWT: <span id="jwtState" class="muted">brak</span></span>
+            <button id="btnLogout">Wyloguj</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Rejestracja</h2>
+        <div class="row">
+            <div><label>Username</label><input id="regUsername" placeholder="np. jan" /></div>
+            <div><label>Email</label><input id="regEmail" placeholder="np. jan@example.com" /></div>
+            <div><label>Hasło</label><input id="regPassword" type="password" placeholder="min. kilka znaków" /></div>
+            <div class="actions"><button class="primary" id="btnRegister">Zarejestruj</button></div>
+            <div class="status" id="regOut">---</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Logowanie</h2>
+        <div class="row">
+            <div><label>Email</label><input id="logEmail" placeholder="jan@example.com" /></div>
+            <div><label>Hasło</label><input id="logPassword" type="password" /></div>
+            <div class="actions"><button class="primary" id="btnLogin">Zaloguj</button></div>
+            <div class="status" id="logOut">---</div>
+        </div>
+    </section>
+
+    <section class="card grid-span">
+        <div class="split">
+            <div class="topbar">
+                <h2>Posty</h2>
+                <div class="actions">
+                    <button id="btnRefreshAll">Odśwież publiczne</button>
+                    <button id="btnRefreshMine">Odśwież moje</button>
+                </div>
+            </div>
+
+            <div class="inner">
+                <h3>Dodaj post (wymaga JWT)</h3>
+                <div class="row">
+                    <div><label>Tytuł</label><input id="postTitle" placeholder="Tytuł (max 200)" /></div>
+                    <div><label>Treść</label><textarea id="postContent" placeholder="Treść..."></textarea></div>
+                    <div class="actions"><button class="primary" id="btnCreatePost">Utwórz</button></div>
+                    <div class="status" id="postOut">---</div>
+                </div>
+            </div>
+
+            <div class="two">
+                <div class="card">
+                    <h3>Lista publiczna (/posts)</h3>
+                    <div id="allPosts" class="row"></div>
+                </div>
+                <div class="card">
+                    <h3>Moje posty (/posts/mine) + Usuń</h3>
+                    <div id="myPosts" class="row"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
