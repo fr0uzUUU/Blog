@@ -16,7 +16,7 @@ public class PostJdbcRepository {
     }
 
     public List<Post> findTitlesForUser(Integer authorId) {
-        // Prepared statement przez "?" param
+        // Prepared statement przez "?"
         String sql = "SELECT id, title, content, created_at, author_id FROM posts WHERE author_id = ?";
         return jdbc.query(sql, (rs, rowNum) -> {
             Post p = new Post();

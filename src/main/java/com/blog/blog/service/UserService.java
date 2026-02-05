@@ -21,15 +21,10 @@ public class UserService {
             throw new IllegalArgumentException("Email already in use");
         });
 
-        // (Polecane) Prosta polityka hasła – Lab 11
-        if (rawPassword == null || rawPassword.length() < 10) {
-            throw new IllegalArgumentException("Password too weak");
-        }
-
         User user = new User();
         user.setUsername(username);
         user.setEmail(email);
-        user.setPassword(encoder.encode(rawPassword));
+        user.setPassword(encoder.encode(rawPassword)); // hash
         return userRepository.save(user);
     }
 
@@ -41,5 +36,10 @@ public class UserService {
             throw new IllegalArgumentException("Invalid credentials");
         }
         return user;
+    }
+
+    public User findById(Integer id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
     }
 }

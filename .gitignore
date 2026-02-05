@@ -47,3 +47,4 @@ target/
 .env
 *.db
 *.sqlite
+*.log
